@@ -1,4 +1,4 @@
-﻿# Claude Motion Graphics
+# Claude Motion Graphics
 
 Open-source projects on GitHub that make motion graphics and video with Claude: starter templates, skills for Claude Code, generators and finished examples. It is one of the libraries of Wonkpedia and lives at https://motion.wonkpedia.com.
 
