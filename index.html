@@ -3010,7 +3010,8 @@ html body .sw-facts i{display:none}
 html body .sw-ben:not(:last-child)::after{content:", "}
 /* The actions down the right edge, level with the words. */
 html body .sw-rail{right:8px;bottom:84px;gap:10px}
-html body .sw-rail a,html body .sw-rail button{width:56px;font-size:14px;min-height:44px}
+/* 13 Dec 2026, the owner's settled rule: no text labels under a reel's right-edge icons (labels belong in the floating grid). The words stay as each button's spoken name. */
+html body .sw-rail a,html body .sw-rail button{width:56px;font-size:0;line-height:0;min-height:44px}
 html body .sw-rail .c{width:48px;height:48px}
 html body .sw-acts{flex:none;padding:8px 18px 12px;background:var(--ph-cardbg)}
 html body .sw-open{min-height:50px;font-size:16px}
@@ -4049,9 +4050,9 @@ function swCard(e,i){
        These had been folded into a row at the card's foot, which read as a
        web page rather than a feed. */
     + '<div class="sw-rail">'
-    +   '<button data-sw="open" data-id="'+esc(e.id)+'"><span class="c">'+SWI.info+'</span>Details</button>'
-    +   '<button data-sw="share" data-id="'+esc(e.id)+'"><span class="c">'+SWI.share+'</span>Share</button>'
-    +   '<button data-sw="save" data-id="'+esc(e.id)+'" aria-pressed="'+saved+'"><span class="c">'
+    +   '<button data-sw="open" data-id="'+esc(e.id)+'" aria-label="Details"><span class="c">'+SWI.info+'</span>Details</button>'
+    +   '<button data-sw="share" data-id="'+esc(e.id)+'" aria-label="Share"><span class="c">'+SWI.share+'</span>Share</button>'
+    +   '<button data-sw="save" data-id="'+esc(e.id)+'" aria-pressed="'+saved+'" aria-label="'+(saved?"Saved":"Save")+'"><span class="c">'
     +     SWI.save+'</span>'+(saved?"Saved":"Save")+'</button>'
     + '</div>'
     + '<div class="sw-acts">'
@@ -4266,6 +4267,7 @@ function swWire(){
       t.setAttribute("aria-pressed", String(!!SW.saved[id]));
       var lbl = t.lastChild;
       if(lbl && lbl.nodeType === 3) lbl.nodeValue = SW.saved[id] ? "Saved" : "Save";
+      t.setAttribute("aria-label", SW.saved[id] ? "Saved" : "Save");
       swToast(SW.saved[id] ? "Saved" : "Removed");
       return;
     }
@@ -4535,7 +4537,7 @@ function readHash(){
 /* THE PHONE LAYER, 13 Dec 2026. Loaded last; does nothing above 700px.
 
    Written after the phone audit of typesafe.wonkpedia.com and
-   motion.wonkpedia.com, following D:\10. Apps\Design\MOBILE-STANDARD.md and
+   motion.wonkpedia.com, following D:\10. Apps\functions\design\MOBILE-STANDARD.md and
    the claude.wonkpedia.com pilot. It owns three things the page did not have
    on a phone:
 
